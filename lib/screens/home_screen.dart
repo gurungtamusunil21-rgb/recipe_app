@@ -173,6 +173,8 @@ class _CategoryCard extends StatelessWidget {
                 category.name,
                 style: theme.textTheme.titleSmall,
                 textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ],

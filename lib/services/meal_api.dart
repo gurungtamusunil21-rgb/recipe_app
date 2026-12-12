@@ -1,20 +1,19 @@
 import 'dart:convert';
-import 'dart:io';
+
+import 'package:http/http.dart' as http;
 
 import '../models/category.dart';
 import '../models/meal.dart';
 
 class MealApi {
   static const String baseUrl = 'https://www.themealdb.com/api/json/v1/1';
-  final HttpClient _client;
+  final http.Client _client;
 
-  MealApi({HttpClient? client}) : _client = client ?? HttpClient();
+  MealApi({http.Client? client}) : _client = client ?? http.Client();
 
   Future<_ApiResponse> _get(Uri uri) async {
-    final request = await _client.getUrl(uri);
-    final response = await request.close();
-    final body = await response.transform(utf8.decoder).join();
-    return _ApiResponse(response.statusCode, body);
+    final response = await _client.get(uri);
+    return _ApiResponse(response.statusCode, response.body);
   }
 
   Future<List<T>> _getList<T>(
