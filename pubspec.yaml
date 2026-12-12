@@ -1,0 +1,39 @@
+name: food_recipe
+description: "Glamourous Food Recipe — a Flutter recipe browser built on TheMealDB."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  http: ^1.2.2                 # API calls to TheMealDB
+  shared_preferences: ^2.5.3 # persisted favorites
+  url_launcher: ^6.3.1         # open the YouTube video
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  web:
+    generate: true
+    image_path: "assets/icon.jpg"
+  image_path: "assets/icon.jpg"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon.jpg
+    - assets/about/me.jpg
+
