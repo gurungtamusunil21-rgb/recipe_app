@@ -83,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Recipe'),
+        title: const Text('Glamorous Food Recipes'),
         actions: [
           IconButton(
             tooltip: 'Random meal',
@@ -122,7 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
               return const Center(child: Text('No categories found.'));
             }
             return GridView.count(
-              crossAxisCount: 2,
+              crossAxisCount: 4,
               padding: const EdgeInsets.all(12),
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
@@ -171,7 +171,9 @@ class _CategoryCard extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               child: Text(
                 category.name,
-                style: theme.textTheme.titleSmall,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
