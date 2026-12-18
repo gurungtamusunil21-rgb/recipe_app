@@ -83,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Glamourous Food Recipe'),
+        title: const Text('Recipe'),
         actions: [
           IconButton(
             tooltip: 'Random meal',

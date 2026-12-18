@@ -52,8 +52,7 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _currentIndex = 0;
-  final GlobalKey<FavoritesScreenState> _favoritesKey =
-      GlobalKey<FavoritesScreenState>();
+  final GlobalKey _favoritesKey = GlobalKey();
 
   late final List<Widget> _tabs = [
     HomeScreen(api: widget.api, storage: widget.storage),
@@ -62,12 +61,12 @@ class _MainShellState extends State<MainShell> {
       key: _favoritesKey,
       storage: widget.storage,
       api: widget.api,
-    ),
+    ) as Widget,
   ];
 
   void _onTabTapped(int index) {
     setState(() => _currentIndex = index);
-    if (index == 2) _favoritesKey.currentState?.reload();
+    if (index == 2) (_favoritesKey.currentState as dynamic)?.reload();
   }
 
   @override
